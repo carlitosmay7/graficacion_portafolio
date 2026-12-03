@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pabellón Interactivo 3D — Entorno Virtual</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Contenedor principal del lienzo WebGL -->
+  <div id="canvas-container"></div>
+
+  <!-- Barra superior de navegación y modos -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Pabellón Tecnológico 3D</h1>
+    </div>
+
+    <nav class="nav-controls" aria-label="Controles de recorrido">
+      <button id="btn-free" class="btn active" title="Explorar libremente">Modo Libre</button>
+      <button id="btn-tour" class="btn" title="Iniciar o pausar recorrido automático">Recorrido Guiado</button>
+      <div class="divider"></div>
+      <button class="btn btn-station" data-target="totem">Ficha</button>
+      <button class="btn btn-station" data-target="estacion1">Estación 1</button>
+      <button class="btn btn-station" data-target="estacion2">Estación 2</button>
+      <button class="btn btn-station" data-target="estacion3">Estación 3</button>
+    </nav>
+  </header>
+
+  <!-- Indicador de hover interactivo -->
+  <div id="hover-hint" class="hover-hint hidden"></div>
+
+  <!-- Tarjeta informativa emergente al hacer clic en objetos -->
+  <aside id="info-card" class="info-card hidden" role="dialog" aria-live="polite">
+    <div class="info-card-header">
+      <span id="info-tag" class="info-tag">Estación</span>
+      <button id="btn-close-card" class="btn-close" aria-label="Cerrar">&times;</button>
+    </div>
+    <h2 id="info-title">Título</h2>
+    <p id="info-desc">Descripción del elemento seleccionado.</p>
+    <div id="info-meta" class="info-meta"></div>
+  </aside>
+
+  <!-- Guía rápida de controles -->
+  <footer class="hud-bottom">
+    <span><strong>WASD / Flechas:</strong> Moverse</span>
+    <span><strong>Arrastrar ratón:</strong> Mirar alrededor</span>
+    <span><strong>Clic en objetos / puerta / pantallas:</strong> Interactuar</span>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
